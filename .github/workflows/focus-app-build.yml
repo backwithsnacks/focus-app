@@ -1,0 +1,43 @@
+name: Build Focus App (Windows + Mac)
+
+on:
+  push:
+    paths:
+      - 'focus-app/**'
+      - '.github/workflows/focus-app-build.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            target: --win
+            files: focus-app/dist/*.exe
+            name: Focus-App-Windows
+          - os: macos-latest
+            target: --mac
+            files: focus-app/dist/*.dmg
+            name: Focus-App-Mac
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: focus-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: focus-app/package-lock.json
+      - run: npm ci
+      - run: npx electron-builder ${{ matrix.target }} --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: ${{ matrix.files }}
+          retention-days: 30

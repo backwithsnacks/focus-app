@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:">
+<title>Focus App</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"></div>
+      <div><div class="brand-name">Focus App</div><div class="brand-sub">working title</div></div>
+    </div>
+    <nav id="nav">
+      <button data-view="focus" class="on"><span class="ico ico-focus"></span>Focus</button>
+      <button data-view="tasks"><span class="ico ico-tasks"></span>Tasks</button>
+      <button data-view="league"><span class="ico ico-league"></span>League</button>
+      <button data-view="insights"><span class="ico ico-insights"></span>Insights</button>
+      <button data-view="settings"><span class="ico ico-settings"></span>Settings</button>
+    </nav>
+    <div class="side-foot" id="sideFoot"></div>
+  </aside>
+  <main id="view"></main>
+</div>
+<div id="modal"></div>
+<script src="app.js"></script>
+</body>
+</html>

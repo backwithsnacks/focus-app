@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>Pause</title>
+<style>
+  :root {
+    --bg: #14121f; --bg2: #1d1a2e; --ink: #f4f1ea; --quiet: #a9a3bf; --line: #2f2a47;
+    --accent: #f2b45a; --accent-ink: #1b1608; --good: #7fd4a4; --bad: #ff8b8b;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI Variable", "Segoe UI", Inter, Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: radial-gradient(1200px 700px at 50% 0%, #2a2350 0%, var(--bg) 60%); color: var(--ink); user-select: none; overflow: hidden; }
+  .wrap { height: 100%; display: grid; place-items: center; padding: 32px; }
+  .card { width: min(620px, 100%); text-align: center; }
+  .pill { display: inline-flex; gap: 8px; align-items: center; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--quiet); font-size: 13px; letter-spacing: .02em; background: rgba(255,255,255,.03); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(242,180,90,.18); }
+  h1 { font-size: 56px; line-height: 1.05; margin: 28px 0 14px; letter-spacing: -.02em; font-weight: 700; }
+  h1 em { font-style: normal; color: var(--accent); }
+  p.sub { font-size: 18px; color: var(--quiet); margin: 0 auto 36px; max-width: 480px; line-height: 1.5; }
+  .actions { display: grid; gap: 12px; }
+  button { font: inherit; cursor: pointer; border-radius: 14px; border: 1px solid var(--line); background: var(--bg2); color: var(--ink); padding: 15px 18px; font-size: 16px; transition: transform .08s ease, background .15s ease, border-color .15s ease; }
+  button:hover { border-color: #4a4370; background: #241f3a; }
+  button:active { transform: scale(.985); }
+  button:disabled { opacity: .4; cursor: not-allowed; }
+  .primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; font-size: 18px; padding: 18px; }
+  .primary:hover { background: #f6c477; border-color: #f6c477; }
+  .xp { font-weight: 600; opacity: .8; margin-left: 6px; }
+  .row { display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; }
+  .row .label { color: var(--quiet); font-size: 15px; margin-right: 4px; }
+  .chip { padding: 11px 18px; border-radius: 999px; font-size: 15px; }
+  .reason { display: none; gap: 10px; margin-top: 4px; }
+  .reason.open { display: grid; }
+  textarea { font: inherit; font-size: 15px; width: 100%; min-height: 76px; resize: none; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: #0f0d18; color: var(--ink); outline: none; }
+  textarea:focus { border-color: var(--accent); }
+  .link { background: none; border: none; color: var(--quiet); font-size: 14px; padding: 8px; text-decoration: underline; text-underline-offset: 3px; }
+  .link:hover { background: none; color: var(--ink); }
+  .note { margin-top: 22px; font-size: 13px; color: var(--quiet); }
+  .bad { color: var(--bad); }
+  .good { color: var(--good); }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <span class="pill"><span class="dot"></span><span id="pill">Work block on</span></span>
+
+    <section id="intercept">
+      <h1>Not now.<br><span id="what">You opened <em>this app</em>.</span></h1>
+      <p class="sub">Your work block is on. Let's not waste time on what you don't need right now.</p>
+      <div class="actions">
+        <button class="primary" id="back">Back to work<span class="xp">+5 XP</span></button>
+        <div class="row" id="snoozeRow">
+          <span class="label">Just</span>
+          <button class="chip" data-min="2">2 min</button>
+          <button class="chip" data-min="3">3 min</button>
+          <button class="chip" data-min="5">5 min</button>
+        </div>
+        <button id="needIt">I need it, here's why</button>
+        <div class="reason" id="reasonBox">
+          <textarea id="reasonText" maxlength="200" placeholder="e.g. Checking the class group for the assignment brief"></textarea>
+          <button id="allow" disabled>Allow it for this block</button>
+        </div>
+      </div>
+      <p class="note" id="snoozeNote"></p>
+    </section>
+
+    <section id="snoozeOver" class="hidden">
+      <h1>Time's up.<br><span>Work is <em>still left</em>.</span></h1>
+      <p class="sub">Your snooze is over. Come back now and it doesn't count against you.</p>
+      <div class="actions">
+        <button class="primary" id="backOnTime">Back to work<span class="xp">on time, 0 XP</span></button>
+        <button id="more">2 more minutes <span class="bad">(&minus;10 XP, counts as giving in)</span></button>
+      </div>
+    </section>
+
+    <button class="link" id="end">End the block early (&minus;15 XP)</button>
+    <p class="note hidden" id="testNote">Test pause screen. No XP is counted.</p>
+  </div>
+</div>
+<script src="overlay.js"></script>
+</body>
+</html>

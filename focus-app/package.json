@@ -1,0 +1,65 @@
+{
+  "name": "focus-app",
+  "version": "0.1.0",
+  "description": "Work blocks that pause distractions, with XP and leagues.",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "author": "Focus App team",
+  "build": {
+    "appId": "com.focusapp.desktop",
+    "productName": "Focus App",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "lib/**",
+      "renderer/**",
+      "assets/**"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Focus-App-Setup-${version}.${ext}"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "category": "public.app-category.productivity",
+      "icon": "build/icon.png",
+      "identity": "-",
+      "artifactName": "Focus-App-${version}-mac.${ext}",
+      "extendInfo": {
+        "NSAppleEventsUsageDescription": "Focus App reads the title of your current browser tab during a work block, so it can pause distracting websites."
+      }
+    }
+  }
+}
